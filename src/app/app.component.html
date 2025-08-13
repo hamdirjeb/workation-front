@@ -1,0 +1,55 @@
+<div class="p-d-flex p-jc-center">
+    <div class="p-field p-col-11">
+        <div *ngIf="workations.length>0">
+            <p-table [value]="workations" responsiveLayout="scroll">
+                <ng-template pTemplate="header">
+                    <tr>
+                        <th pSortableColumn="employee"><b>Employee</b>
+                            <p-sortIcon field="employee"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="origin"><b>Origin</b>
+                            <p-sortIcon field="origin"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="destination"><b>Destination</b>
+                            <p-sortIcon field="destination"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="start"><b>Start</b>
+                            <p-sortIcon field="start"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="end"><b>End</b>
+                            <p-sortIcon field="end"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="workingDays"><b>Working Days</b>
+                            <p-sortIcon field="workingDays"></p-sortIcon>
+                        </th>
+                        <th pSortableColumn="risk"><b>Risk</b>
+                            <p-sortIcon field="risk"></p-sortIcon>
+                        </th>
+                    </tr>
+                </ng-template>
+                <ng-template ng-template let-workation pTemplate="body">
+                    <tr>
+                        <td>{{workation.employee}}</td>
+                        <td>
+<!--                            <img [src]="'https://flagcdn.com/24x18/fr' + '.png'"-->
+<!--                                 [alt]="workation.origin"-->
+<!--                                 width="24"-->
+<!--                                 height="18">-->
+                            {{workation.origin}}</td>
+                        <td>{{workation.destination}}</td>
+                        <td>{{workation.start | date: 'dd/MM/yyyy' }}</td>
+                        <td>{{workation.end | date: 'dd/MM/yyyy' }}</td>
+                        <td>{{workation.workingDays}}</td>
+                        <td><span *ngIf="workation.risk == 'HIGH'">
+                                    <img src="assets/images/red-risk.svg" alt="icon" width="20" height="20">High risk</span>
+                            <span *ngIf="workation.risk == 'LOW'">
+                                    <img src="assets/images/yellow-risk.svg" alt="icon" width="20" height="20">No risk</span>
+                            <span *ngIf="workation.risk == 'NO'">
+                                    <img src="assets/images/green-risk.svg" alt="icon" width="20" height="20">No risk</span>
+                        </td>
+                    </tr>
+                </ng-template>
+            </p-table>
+        </div>
+    </div>
+</div>

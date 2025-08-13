@@ -1,0 +1,2793 @@
+{
+  "swagger" : "2.0",
+  "info" : {
+    "description" : "Swagger Api documentation for pfs application",
+    "version" : "0.0.1-SNAPSHOT",
+    "title" : "Swagger Api Documentation for pfs"
+  },
+  "basePath" : "http://localhost:8081/matching-app-service",
+  "tags" : [ {
+    "name" : "arbeitgeber"
+  }, {
+    "name" : "authentication"
+  }, {
+    "name" : "candidate"
+  }, {
+    "name" : "candidate-state"
+  }, {
+    "name" : "comment"
+  }, {
+    "name" : "document"
+  }, {
+    "name" : "email"
+  }, {
+    "name" : "group"
+  }, {
+    "name" : "language"
+  }, {
+    "name" : "pdf"
+  }, {
+    "name" : "speciality"
+  }, {
+    "name" : "state"
+  }, {
+    "name" : "step"
+  }, {
+    "name" : "translation"
+  }, {
+    "name" : "upload"
+  }, {
+    "name" : "user"
+  } ],
+  "paths" : {
+    "/api/v1/arbeitgeber/" : {
+      "get" : {
+        "tags" : [ "arbeitgeber" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/ArbeitgeberDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "arbeitgeber" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/ArbeitgeberDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/ArbeitgeberDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/arbeitgeber/{id}" : {
+      "get" : {
+        "tags" : [ "arbeitgeber" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/ArbeitgeberDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "arbeitgeber" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/authenticate" : {
+      "post" : {
+        "tags" : [ "authentication" ],
+        "operationId" : "authenticate",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/AuthenticationRequest"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/AuthenticationResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/auth/register" : {
+      "post" : {
+        "tags" : [ "authentication" ],
+        "operationId" : "register",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/UserDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/AuthenticationResponse"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidate-state/" : {
+      "get" : {
+        "tags" : [ "candidate-state" ],
+        "operationId" : "createStateForAllCandidate",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "candidate-state" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/CandidateStateDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateStateDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidate-state/{candidateId}" : {
+      "get" : {
+        "tags" : [ "candidate-state" ],
+        "operationId" : "getByCandidate",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CandidateStateDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidate-state/{id}" : {
+      "delete" : {
+        "tags" : [ "candidate-state" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CandidateDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/CandidateDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/createOtherFileForCandidates" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "createOtherFileForCandidates",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/email/{email}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "getByCin",
+        "parameters" : [ {
+          "name" : "email",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/migration/{idCandidate}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "updateCandidatePercentage",
+        "parameters" : [ {
+          "name" : "idCandidate",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/myCandidates/{idArbeitgeber}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "getMyCandidates",
+        "parameters" : [ {
+          "name" : "idArbeitgeber",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CandidateDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/nbOfCandidateToSync" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "nbOfCandidateToSync",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "integer",
+              "format" : "int32"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/resumeCandidates" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "getResumeCandidates",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/ResumeCandidateDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/syncData" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "syncDataFromDrive",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/updateLevelLanguage/{idCandidate}/{level}/{arbeitgeberId}" : {
+      "post" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "updateCandidateLevelLanguage",
+        "parameters" : [ {
+          "name" : "idCandidate",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "level",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "arbeitgeberId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "deadline",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/updateStatus/{idCandidate}/{status}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "updateCandidateState",
+        "parameters" : [ {
+          "name" : "idCandidate",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "status",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/violatedCandidate" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "getViolatedCandidates",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CandidateDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/violationStatus/{idCandidate}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "updateCandidateViolationStatus",
+        "parameters" : [ {
+          "name" : "idCandidate",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/candidates/{id}" : {
+      "get" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "candidate" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comments/" : {
+      "post" : {
+        "tags" : [ "comment" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/CommentDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CommentDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comments/{documentId}" : {
+      "get" : {
+        "tags" : [ "comment" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "documentId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CommentDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/comments/{id}" : {
+      "delete" : {
+        "tags" : [ "comment" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/" : {
+      "post" : {
+        "tags" : [ "document" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/DocumentDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/DocumentDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/candidate/{id}" : {
+      "get" : {
+        "tags" : [ "document" ],
+        "operationId" : "getAll",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/DocumentDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/candidateViolations/{id}" : {
+      "get" : {
+        "tags" : [ "document" ],
+        "operationId" : "findByCandidateAndViolations",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/DocumentDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/goToNextStep" : {
+      "post" : {
+        "tags" : [ "document" ],
+        "operationId" : "goToNextStep",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/DocumentDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/DocumentDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/goToPreviousStep" : {
+      "post" : {
+        "tags" : [ "document" ],
+        "operationId" : "goToPreviousStep",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/DocumentDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/DocumentDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{id}" : {
+      "get" : {
+        "tags" : [ "document" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/DocumentDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "document" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/" : {
+      "get" : {
+        "tags" : [ "email" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/EmailConfDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "email" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/EmailConfDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/EmailConfDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "email" ],
+        "operationId" : "deleteAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/received/{passport}" : {
+      "get" : {
+        "tags" : [ "email" ],
+        "operationId" : "getAllReceivedEmails",
+        "parameters" : [ {
+          "name" : "passport",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/EmailDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/receiver" : {
+      "delete" : {
+        "tags" : [ "email" ],
+        "operationId" : "deleteEmailConfReceiver",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/send" : {
+      "post" : {
+        "tags" : [ "email" ],
+        "operationId" : "send",
+        "parameters" : [ {
+          "name" : "to",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "subject",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "textContent",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/sender" : {
+      "delete" : {
+        "tags" : [ "email" ],
+        "operationId" : "deleteEmailConfSender",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/sent/{passport}" : {
+      "get" : {
+        "tags" : [ "email" ],
+        "operationId" : "getAllSentEmails",
+        "parameters" : [ {
+          "name" : "passport",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/EmailDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/email/syncEmail" : {
+      "post" : {
+        "tags" : [ "email" ],
+        "operationId" : "syncEmail",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/group/" : {
+      "get" : {
+        "tags" : [ "group" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/CandidateGroupDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "group" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/CandidateGroupDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateGroupDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/group/name/{name}" : {
+      "get" : {
+        "tags" : [ "group" ],
+        "operationId" : "findByName",
+        "parameters" : [ {
+          "name" : "name",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateGroupDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/group/{id}" : {
+      "get" : {
+        "tags" : [ "group" ],
+        "operationId" : "getById",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/CandidateGroupDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "group" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/language/" : {
+      "post" : {
+        "tags" : [ "language" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/LanguageDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/LanguageDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/language/{candidateId}" : {
+      "get" : {
+        "tags" : [ "language" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/LanguageDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/language/{id}" : {
+      "delete" : {
+        "tags" : [ "language" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pdf/cv/{candidateId}/{folderId}" : {
+      "post" : {
+        "tags" : [ "pdf" ],
+        "operationId" : "createCv",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "folderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pdf/documentDocx/{candidateId}/{sourceFolderId}/{sourceFolderName}/{destinationFolderId}" : {
+      "post" : {
+        "tags" : [ "pdf" ],
+        "operationId" : "generateDocumentDocx",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "sourceFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "sourceFolderName",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "destinationFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pdf/documentPdf/{candidateId}/{sourceFolderId}/{sourceFolderName}/{destinationFolderId}" : {
+      "post" : {
+        "tags" : [ "pdf" ],
+        "operationId" : "generateDocumentPdf",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "sourceFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "sourceFolderName",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "destinationFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "type" : "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pdf/exportProfiles/{folderId}" : {
+      "post" : {
+        "tags" : [ "pdf" ],
+        "operationId" : "exportProfiles",
+        "parameters" : [ {
+          "name" : "candidateIds",
+          "in" : "query",
+          "required" : true,
+          "type" : "array",
+          "items" : {
+            "type" : "integer",
+            "format" : "int32"
+          },
+          "collectionFormat" : "multi"
+        }, {
+          "name" : "folderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speciality/" : {
+      "post" : {
+        "tags" : [ "speciality" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/SpecialityDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/SpecialityDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speciality/{candidateId}" : {
+      "get" : {
+        "tags" : [ "speciality" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/SpecialityDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/speciality/{id}" : {
+      "delete" : {
+        "tags" : [ "speciality" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/state/" : {
+      "get" : {
+        "tags" : [ "state" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/StateDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "state" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/StateDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/StateDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/state/{id}" : {
+      "get" : {
+        "tags" : [ "state" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/StateDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "state" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/steps/" : {
+      "post" : {
+        "tags" : [ "step" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/StepDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/StepDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/steps/{id}" : {
+      "get" : {
+        "tags" : [ "step" ],
+        "operationId" : "getByDocumentId",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/StepDto"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/translation/decharge/{candidateId}/{subFolderId}" : {
+      "post" : {
+        "tags" : [ "translation" ],
+        "operationId" : "generateCandidateDecharge",
+        "parameters" : [ {
+          "name" : "candidateId",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        }, {
+          "name" : "subFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/translation/resume/{folderId}" : {
+      "post" : {
+        "tags" : [ "translation" ],
+        "operationId" : "generateResume",
+        "parameters" : [ {
+          "name" : "folderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/" : {
+      "get" : {
+        "tags" : [ "upload" ],
+        "operationId" : "getListByDocument",
+        "parameters" : [ {
+          "name" : "subFolderId",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "type" : "object",
+                "additionalProperties" : {
+                  "type" : "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/createfolder" : {
+      "post" : {
+        "tags" : [ "upload" ],
+        "operationId" : "createFolder",
+        "parameters" : [ {
+          "name" : "folderName",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/createsubfolder" : {
+      "post" : {
+        "tags" : [ "upload" ],
+        "operationId" : "createSubFolder",
+        "parameters" : [ {
+          "name" : "subFolderName",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "parentFolderId",
+          "in" : "query",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/deletefile/{fileId}" : {
+      "delete" : {
+        "tags" : [ "upload" ],
+        "operationId" : "deleteFile",
+        "parameters" : [ {
+          "name" : "fileId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/googlesignin" : {
+      "get" : {
+        "tags" : [ "upload" ],
+        "operationId" : "doGoogleSignIn",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/oauth" : {
+      "get" : {
+        "tags" : [ "upload" ],
+        "operationId" : "saveAuthorizationCode",
+        "responses" : {
+          "default" : {
+            "description" : "successful operation"
+          }
+        }
+      }
+    },
+    "/api/v1/upload/upload/{subFolderId}/{newFileName}/{locationFile}" : {
+      "post" : {
+        "tags" : [ "upload" ],
+        "operationId" : "upload",
+        "parameters" : [ {
+          "name" : "file",
+          "in" : "query",
+          "required" : true
+        }, {
+          "name" : "subFolderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "newFileName",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        }, {
+          "name" : "locationFile",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "object",
+              "additionalProperties" : {
+                "type" : "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/upload/{folderId}" : {
+      "get" : {
+        "tags" : [ "upload" ],
+        "operationId" : "isFolderExist",
+        "parameters" : [ {
+          "name" : "folderId",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "boolean"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/" : {
+      "get" : {
+        "tags" : [ "user" ],
+        "operationId" : "getAll",
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "array",
+              "items" : {
+                "$ref" : "#/definitions/UserDto"
+              }
+            }
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "user" ],
+        "operationId" : "save",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/UserDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/UserDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/byLogin/{login}" : {
+      "get" : {
+        "tags" : [ "user" ],
+        "operationId" : "getByLogin",
+        "parameters" : [ {
+          "name" : "login",
+          "in" : "path",
+          "required" : true,
+          "type" : "string"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/UserDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/change-password" : {
+      "patch" : {
+        "tags" : [ "user" ],
+        "operationId" : "changePassword",
+        "parameters" : [ {
+          "in" : "body",
+          "name" : "body",
+          "required" : false,
+          "schema" : {
+            "$ref" : "#/definitions/ChangeUserPasswordDto"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/UserDto"
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/users/{id}" : {
+      "get" : {
+        "tags" : [ "user" ],
+        "operationId" : "get",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "$ref" : "#/definitions/UserDto"
+            }
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "user" ],
+        "operationId" : "delete",
+        "parameters" : [ {
+          "name" : "id",
+          "in" : "path",
+          "required" : true,
+          "type" : "integer",
+          "format" : "int32"
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "successful operation",
+            "schema" : {
+              "type" : "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions" : {
+    "ArbeitgeberDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "arbeitgeberName" : {
+          "type" : "string"
+        },
+        "location" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "webSite" : {
+          "type" : "string"
+        },
+        "contactPerson" : {
+          "type" : "string"
+        },
+        "contactPersonVorname" : {
+          "type" : "string"
+        },
+        "arbeitgeberEmail" : {
+          "type" : "string"
+        },
+        "arbeitgeberTelephone" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        },
+        "userId" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "arbeitgeberStreet" : {
+          "type" : "string"
+        },
+        "arbeitgeberPostCode" : {
+          "type" : "string"
+        },
+        "arbeitgeberHouseNumber" : {
+          "type" : "string"
+        },
+        "arbeitgeberCity" : {
+          "type" : "string"
+        },
+        "adresse" : {
+          "type" : "string"
+        },
+        "bundesland" : {
+          "type" : "string"
+        },
+        "antragstellerName" : {
+          "type" : "string"
+        },
+        "antragstellerStrasse" : {
+          "type" : "string"
+        },
+        "antragstellerEmail" : {
+          "type" : "string"
+        },
+        "antragstellerVorname" : {
+          "type" : "string"
+        },
+        "antragstellerHouseNumber" : {
+          "type" : "string"
+        },
+        "antragstellerTelefon" : {
+          "type" : "string"
+        },
+        "antragstellerFirma" : {
+          "type" : "string"
+        },
+        "antragstellerPost" : {
+          "type" : "string"
+        },
+        "antragstellerOrt" : {
+          "type" : "string"
+        },
+        "q16" : {
+          "type" : "string"
+        },
+        "q13" : {
+          "type" : "string"
+        },
+        "q71" : {
+          "type" : "string"
+        },
+        "q64" : {
+          "type" : "string"
+        },
+        "q21" : {
+          "type" : "string"
+        },
+        "q35" : {
+          "type" : "string"
+        },
+        "q12" : {
+          "type" : "string"
+        },
+        "q31" : {
+          "type" : "string"
+        },
+        "q62" : {
+          "type" : "string"
+        },
+        "q33" : {
+          "type" : "string"
+        },
+        "q34" : {
+          "type" : "string"
+        },
+        "q15" : {
+          "type" : "string"
+        },
+        "q53" : {
+          "type" : "string"
+        },
+        "q61" : {
+          "type" : "string"
+        },
+        "q41" : {
+          "type" : "string"
+        },
+        "q63" : {
+          "type" : "string"
+        },
+        "q65" : {
+          "type" : "string"
+        },
+        "q42" : {
+          "type" : "string"
+        },
+        "q66" : {
+          "type" : "string"
+        },
+        "q14" : {
+          "type" : "string"
+        },
+        "q51" : {
+          "type" : "string"
+        },
+        "q22" : {
+          "type" : "string"
+        },
+        "q32" : {
+          "type" : "string"
+        },
+        "q52" : {
+          "type" : "string"
+        },
+        "q11" : {
+          "type" : "string"
+        },
+        "q54" : {
+          "type" : "string"
+        },
+        "q55" : {
+          "type" : "string"
+        },
+        "q56" : {
+          "type" : "string"
+        },
+        "q72" : {
+          "type" : "string"
+        },
+        "q81" : {
+          "type" : "string"
+        },
+        "q73" : {
+          "type" : "string"
+        },
+        "q92" : {
+          "type" : "string"
+        },
+        "q93" : {
+          "type" : "string"
+        },
+        "q91" : {
+          "type" : "string"
+        }
+      }
+    },
+    "AuthenticationRequest" : {
+      "type" : "object",
+      "properties" : {
+        "email" : {
+          "type" : "string"
+        },
+        "password" : {
+          "type" : "string"
+        }
+      }
+    },
+    "AuthenticationResponse" : {
+      "type" : "object",
+      "properties" : {
+        "token" : {
+          "type" : "string"
+        },
+        "user" : {
+          "$ref" : "#/definitions/UserDto"
+        }
+      }
+    },
+    "CandidateDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "cin" : {
+          "type" : "string"
+        },
+        "cinDeliverAt" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "passport" : {
+          "type" : "string"
+        },
+        "passportDeliverAt" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "passportExpireAt" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "maritalStatus" : {
+          "type" : "string"
+        },
+        "nbEnfant" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "diplomeBac" : {
+          "type" : "string"
+        },
+        "moyBac" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "typeDiplomeInfirmier" : {
+          "type" : "string"
+        },
+        "moyInfirmier" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "isExistOtherDiplome1" : {
+          "type" : "boolean"
+        },
+        "autreDiplome1" : {
+          "type" : "string"
+        },
+        "dateObtentionAutreDiplome1" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "moyAutreDiplome1" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "isExistOtherDiplome2" : {
+          "type" : "boolean"
+        },
+        "autreDiplome2" : {
+          "type" : "string"
+        },
+        "dateObtentionAutreDiplome2" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "moyAutreDiplome2" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "completionPercentage" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "collectedPercentage" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "authenticatedPercentage" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "documents" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/DocumentDto"
+          }
+        },
+        "specialities" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/SpecialityDto"
+          }
+        },
+        "languages" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/LanguageDto"
+          }
+        },
+        "candidateStates" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/CandidateStateDto"
+          }
+        },
+        "folderId" : {
+          "type" : "string"
+        },
+        "email" : {
+          "type" : "string"
+        },
+        "telephone" : {
+          "type" : "string"
+        },
+        "birthDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "age" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "profileImage" : {
+          "type" : "string"
+        },
+        "regionDiplomeInfirmier" : {
+          "type" : "string"
+        },
+        "ecoleDiplomeInfirmier" : {
+          "type" : "string"
+        },
+        "hasViolation" : {
+          "type" : "boolean"
+        },
+        "gender" : {
+          "type" : "string"
+        },
+        "placeOfBirth" : {
+          "type" : "string"
+        },
+        "mentionBac" : {
+          "type" : "string"
+        },
+        "govermentOfBirth" : {
+          "type" : "string"
+        },
+        "cinDeliverPlace" : {
+          "type" : "string"
+        },
+        "moisObtentionBac" : {
+          "type" : "string"
+        },
+        "anneeObtentionBac" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "moisObtentionInf" : {
+          "type" : "string"
+        },
+        "anneeObtentionInf" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "mentionInf" : {
+          "type" : "string"
+        },
+        "levelLanguage" : {
+          "type" : "string"
+        },
+        "languageNiveau" : {
+          "type" : "string"
+        },
+        "placeOfStudy" : {
+          "type" : "string"
+        },
+        "actualJob" : {
+          "type" : "string"
+        },
+        "actualInstitution" : {
+          "type" : "string"
+        },
+        "actualRegion" : {
+          "type" : "string"
+        },
+        "nbYearExperience" : {
+          "type" : "number",
+          "format" : "double"
+        },
+        "recruitmentState" : {
+          "type" : "string"
+        },
+        "recruitmentNote" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "isSelected" : {
+          "type" : "boolean"
+        },
+        "street" : {
+          "type" : "string"
+        },
+        "postCode" : {
+          "type" : "string"
+        },
+        "houseNumber" : {
+          "type" : "string"
+        },
+        "city" : {
+          "type" : "string"
+        },
+        "country" : {
+          "type" : "string"
+        },
+        "birthName" : {
+          "type" : "string"
+        },
+        "isPassportChecked" : {
+          "type" : "boolean"
+        },
+        "isBirthActChecked" : {
+          "type" : "boolean"
+        },
+        "isProfileCompleted" : {
+          "type" : "boolean"
+        },
+        "progressPercentage" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "hasB1Certif" : {
+          "type" : "boolean"
+        },
+        "hasB2Certif" : {
+          "type" : "boolean"
+        },
+        "diplomeName" : {
+          "type" : "string"
+        },
+        "diplomePeriode" : {
+          "type" : "string"
+        },
+        "diplomeOrt" : {
+          "type" : "string"
+        },
+        "diplomeLand" : {
+          "type" : "string"
+        },
+        "candidateNationality" : {
+          "type" : "string"
+        },
+        "arbeitgeberId" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "firstChoice" : {
+          "type" : "string"
+        },
+        "secondChoice" : {
+          "type" : "string"
+        },
+        "thirdChoice" : {
+          "type" : "string"
+        },
+        "lyceeTo" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "lyceeFrom" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "regionLycee" : {
+          "type" : "string"
+        },
+        "ecoleFrom" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "ecoleTo" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "regionEcole" : {
+          "type" : "string"
+        },
+        "lycee" : {
+          "type" : "string"
+        },
+        "ecole" : {
+          "type" : "string"
+        },
+        "deadlineStatus" : {
+          "type" : "string"
+        },
+        "hobbies" : {
+          "type" : "string"
+        },
+        "other1Institution" : {
+          "type" : "string"
+        },
+        "other2Institution" : {
+          "type" : "string"
+        },
+        "other1Region" : {
+          "type" : "string"
+        },
+        "other2Region" : {
+          "type" : "string"
+        },
+        "other1From" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "other2From" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "other1To" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "other2To" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "jobTitle" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        },
+        "wantPflegedienst" : {
+          "type" : "boolean"
+        },
+        "wantAltenheim" : {
+          "type" : "boolean"
+        },
+        "wantKlinik" : {
+          "type" : "boolean"
+        },
+        "bundesLands" : {
+          "type" : "string"
+        },
+        "serviceSpecialities" : {
+          "type" : "string"
+        },
+        "groupName" : {
+          "type" : "string"
+        }
+      }
+    },
+    "CandidateGroupDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "description" : {
+          "type" : "string"
+        }
+      }
+    },
+    "CandidateStateDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "state" : {
+          "$ref" : "#/definitions/StateDto"
+        },
+        "startDate" : {
+          "type" : "string"
+        },
+        "endDate" : {
+          "type" : "string"
+        },
+        "isActual" : {
+          "type" : "boolean"
+        },
+        "candidateId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "ChangeUserPasswordDto" : {
+      "type" : "object",
+      "properties" : {
+        "idUser" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "oldPassword" : {
+          "type" : "string"
+        },
+        "newPassword" : {
+          "type" : "string"
+        },
+        "confirmPassword" : {
+          "type" : "string"
+        }
+      }
+    },
+    "CommentDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "stepName" : {
+          "type" : "string"
+        },
+        "date" : {
+          "type" : "string"
+        },
+        "userName" : {
+          "type" : "string"
+        },
+        "documentId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "DocumentDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "state" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "candidateId" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "steps" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/StepDto"
+          }
+        },
+        "subFolderId" : {
+          "type" : "string"
+        },
+        "modifiedDate" : {
+          "type" : "string"
+        },
+        "violations" : {
+          "type" : "array",
+          "items" : {
+            "$ref" : "#/definitions/ViolationDto"
+          }
+        },
+        "completeName" : {
+          "type" : "string"
+        },
+        "collectedDate" : {
+          "type" : "string"
+        },
+        "isTranslatable" : {
+          "type" : "boolean"
+        }
+      }
+    },
+    "EmailConfDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "host" : {
+          "type" : "string"
+        },
+        "port" : {
+          "type" : "string"
+        },
+        "email" : {
+          "type" : "string"
+        },
+        "password" : {
+          "type" : "string"
+        },
+        "emailConfType" : {
+          "type" : "string"
+        }
+      }
+    },
+    "EmailDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "from" : {
+          "type" : "string"
+        },
+        "to" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "subject" : {
+          "type" : "string"
+        },
+        "date" : {
+          "type" : "string",
+          "format" : "date-time"
+        },
+        "content" : {
+          "type" : "string"
+        }
+      }
+    },
+    "LanguageDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "level" : {
+          "type" : "string"
+        },
+        "candidateId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "ResumeCandidateDto" : {
+      "type" : "object",
+      "properties" : {
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "email" : {
+          "type" : "string"
+        },
+        "telephone" : {
+          "type" : "string"
+        },
+        "levelLanguage" : {
+          "type" : "string"
+        },
+        "diplome_GERIATRIE" : {
+          "type" : "string"
+        },
+        "dequivalence" : {
+          "type" : "string"
+        },
+        "cv" : {
+          "type" : "string"
+        },
+        "b3" : {
+          "type" : "string"
+        },
+        "asu_2" : {
+          "type" : "string"
+        },
+        "dbac" : {
+          "type" : "string"
+        },
+        "rnu_1" : {
+          "type" : "string"
+        },
+        "at" : {
+          "type" : "string"
+        },
+        "rnu_2" : {
+          "type" : "string"
+        },
+        "duniv" : {
+          "type" : "string"
+        },
+        "diplome_ETAT" : {
+          "type" : "string"
+        },
+        "lstages" : {
+          "type" : "string"
+        },
+        "vhoraire" : {
+          "type" : "string"
+        },
+        "evax" : {
+          "type" : "string"
+        },
+        "cepro" : {
+          "type" : "string"
+        },
+        "enaissance" : {
+          "type" : "string"
+        },
+        "rnu_3" : {
+          "type" : "string"
+        },
+        "asu_3" : {
+          "type" : "string"
+        },
+        "asu_1" : {
+          "type" : "string"
+        },
+        "amariage" : {
+          "type" : "string"
+        },
+        "ps" : {
+          "type" : "string"
+        },
+        "rnbac" : {
+          "type" : "string"
+        },
+        "ltaches" : {
+          "type" : "string"
+        },
+        "asp" : {
+          "type" : "string"
+        },
+        "lm" : {
+          "type" : "string"
+        }
+      }
+    },
+    "SpecialityDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "description" : {
+          "type" : "string"
+        },
+        "startedAt" : {
+          "type" : "string"
+        },
+        "endedAt" : {
+          "type" : "string"
+        },
+        "region" : {
+          "type" : "string"
+        },
+        "institution" : {
+          "type" : "string"
+        },
+        "service" : {
+          "type" : "string"
+        },
+        "candidateId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "StateDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "fullName" : {
+          "type" : "string"
+        },
+        "description" : {
+          "type" : "string"
+        },
+        "icon" : {
+          "type" : "string"
+        },
+        "duration" : {
+          "type" : "string"
+        },
+        "stateOrder" : {
+          "type" : "string"
+        }
+      }
+    },
+    "StepDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "status" : {
+          "type" : "string"
+        },
+        "icon" : {
+          "type" : "string"
+        },
+        "color" : {
+          "type" : "string"
+        },
+        "image" : {
+          "type" : "string"
+        },
+        "date" : {
+          "type" : "string"
+        },
+        "deadline" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "documentId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    },
+    "UserDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "firstName" : {
+          "type" : "string"
+        },
+        "lastName" : {
+          "type" : "string"
+        },
+        "displayName" : {
+          "type" : "string"
+        },
+        "birthDate" : {
+          "type" : "string",
+          "format" : "date"
+        },
+        "email" : {
+          "type" : "string"
+        },
+        "login" : {
+          "type" : "string"
+        },
+        "password" : {
+          "type" : "string"
+        },
+        "profilImage" : {
+          "type" : "string"
+        },
+        "enabled" : {
+          "type" : "boolean"
+        },
+        "stripeId" : {
+          "type" : "string"
+        },
+        "avatar" : {
+          "type" : "string"
+        },
+        "role" : {
+          "type" : "string"
+        }
+      }
+    },
+    "ViolationDto" : {
+      "type" : "object",
+      "properties" : {
+        "id" : {
+          "type" : "integer",
+          "format" : "int32"
+        },
+        "name" : {
+          "type" : "string"
+        },
+        "type" : {
+          "type" : "string"
+        },
+        "date" : {
+          "type" : "string"
+        },
+        "isUsed" : {
+          "type" : "boolean"
+        },
+        "documentId" : {
+          "type" : "integer",
+          "format" : "int32"
+        }
+      }
+    }
+  }
+}
